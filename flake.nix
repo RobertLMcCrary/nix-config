@@ -24,6 +24,13 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Ndex backend source (private repo; fetched over SSH with ~/.ssh/id_ed25519_github).
+    # Deploy a new version: nix flake update ndex && nixos-rebuild switch --flake .#nixos-laptop --sudo
+    ndex = {
+      url = "git+ssh://git@github.com/RobertLMcCrary/ndex?ref=main";
+      flake = false;
+    };
   };
 
   outputs =
@@ -34,6 +41,7 @@
       home-manager,
       zen-browser,
       rex,
+      ndex,
     }:
     let
       username = "robertmccrary";
@@ -106,10 +114,11 @@
       # see hosts/nixos/README.md.
       nixosConfigurations.${nixosHostName} = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux"; # adjust if the laptop is aarch64-linux
-        specialArgs = { inherit zen-browser; };
+        specialArgs = { inherit zen-browser ndex; };
         modules = [
           ./hosts/nixos/hardware-configuration.nix
           ./modules/nixos.nix
+          ./modules/ndex.nix
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
