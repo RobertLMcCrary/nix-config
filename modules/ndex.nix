@@ -44,18 +44,19 @@ in
   systemd.services.ndex-api = unit "Ndex API (uploads, dashboard API, remote MCP)" "api -addr 127.0.0.1:8787";
   systemd.services.ndex-worker = unit "Ndex worker (cloud source syncs)" "worker";
 
-  # nixpkgs' services.tailscale.serve manages Tailscale Services (svc:), not Funnel,
-  # so re-apply the Funnel config after every boot/rebuild with a oneshot.
-  systemd.services.ndex-funnel = {
-    description = "Expose ndex-api publicly via Tailscale Funnel";
-    after = [ "tailscaled.service" "ndex-api.service" ];
-    wants = [ "tailscaled.service" ];
+  # Public ingress: Cloudflare Tunnel "ndex-toughbook" (outbound-only, no open ports)
+  # routes https://api.ndex.life -> 127.0.0.1:8787. The tunnel's ingress rules live in
+  # Cloudflare; only its connector token is here, in /etc/ndex/cloudflared-token
+  # (root:root 0600), handed over with LoadCredential so the service never reads /etc.
+  systemd.services.ndex-tunnel = {
+    description = "Cloudflare Tunnel for api.ndex.life";
+    after = [ "network-online.target" "ndex-api.service" ];
+    wants = [ "network-online.target" ];
     wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = "${lib.getExe config.services.tailscale.package} funnel --bg http://127.0.0.1:8787";
-      ExecStop = "${lib.getExe config.services.tailscale.package} funnel reset";
+    serviceConfig = builtins.removeAttrs hardened [ "EnvironmentFile" "StateDirectory" "Environment" ] // {
+      LoadCredential = "token:/etc/ndex/cloudflared-token";
+      RestrictAddressFamilies = [ "AF_INET" "AF_INET6" "AF_UNIX" "AF_NETLINK" ];
+      ExecStart = "${pkgs.cloudflared}/bin/cloudflared tunnel --no-autoupdate run --token-file %d/token";
     };
   };
 }
