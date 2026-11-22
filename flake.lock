@@ -23,11 +23,11 @@
     "ndex": {
       "flake": false,
       "locked": {
-        "lastModified": 1795326514,
-        "narHash": "sha256-eg6EvIBd9Tgc6v1li8XtnUvW/CvGM11jo+pShTfq2+4=",
+        "lastModified": 1795365173,
+        "narHash": "sha256-51Ebuvm+Sx5k5OkhDyNKNmD6Pe2fNMt3dIxs/OQEvh0=",
         "ref": "main",
-        "rev": "cad419136c66d3c31094b402af51aed3f53c6a75",
-        "revCount": 43,
+        "rev": "21baa02f4c058cbea3b56bf682e5b31862844662",
+        "revCount": 44,
         "type": "git",
         "url": "ssh://git@github.com/RobertLMcCrary/ndex"
       },
