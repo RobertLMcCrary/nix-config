@@ -20,6 +20,23 @@
         "type": "github"
       }
     },
+    "ndex": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795326514,
+        "narHash": "sha256-eg6EvIBd9Tgc6v1li8XtnUvW/CvGM11jo+pShTfq2+4=",
+        "ref": "main",
+        "rev": "cad419136c66d3c31094b402af51aed3f53c6a75",
+        "revCount": 43,
+        "type": "git",
+        "url": "ssh://git@github.com/RobertLMcCrary/ndex"
+      },
+      "original": {
+        "ref": "main",
+        "type": "git",
+        "url": "ssh://git@github.com/RobertLMcCrary/ndex"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -76,6 +93,7 @@
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "ndex": "ndex",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
         "rex": "rex",
