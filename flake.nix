@@ -28,7 +28,7 @@
     # Ndex backend source (private repo; fetched over SSH with ~/.ssh/id_ed25519_github).
     # Deploy a new version: nix flake update ndex && nixos-rebuild switch --flake .#nixos-laptop --sudo
     ndex = {
-      url = "git+ssh://git@github.com/RobertLMcCrary/ndex?ref=main";
+      url = "git+ssh://git@github.com/ndex-org/ndex?ref=main";
       flake = false;
     };
   };

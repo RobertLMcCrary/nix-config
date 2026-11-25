@@ -23,18 +23,18 @@
     "ndex": {
       "flake": false,
       "locked": {
-        "lastModified": 1795365173,
-        "narHash": "sha256-51Ebuvm+Sx5k5OkhDyNKNmD6Pe2fNMt3dIxs/OQEvh0=",
+        "lastModified": 1795576814,
+        "narHash": "sha256-zWoGddM7rnO/x3uL6gjjVfyG6bIXMJcLPOeWiwNrofI=",
         "ref": "main",
-        "rev": "21baa02f4c058cbea3b56bf682e5b31862844662",
-        "revCount": 44,
+        "rev": "481d6cdc9ffd9c93bd8b9247420ef12f1a469641",
+        "revCount": 85,
         "type": "git",
-        "url": "ssh://git@github.com/RobertLMcCrary/ndex"
+        "url": "ssh://git@github.com/ndex-org/ndex"
       },
       "original": {
         "ref": "main",
         "type": "git",
-        "url": "ssh://git@github.com/RobertLMcCrary/ndex"
+        "url": "ssh://git@github.com/ndex-org/ndex"
       }
     },
     "nix-darwin": {

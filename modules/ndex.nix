@@ -4,7 +4,7 @@ let
     pname = "ndex";
     version = ndex.shortRev or "dirty";
     src = "${ndex}/core";
-    vendorHash = "sha256-Ql5HJoVCrDbpZvyw33EphEUrqmh7scUcaBm+TWHYqdk="; # update when core/go.sum changes (a build prints the new one)
+    vendorHash = "sha256-CuH2xXR0jUxAxbbSosLoOIdwsR+ZUUnzkGU5Ndftioo="; # update when core/go.sum changes (a build prints the new one)
     subPackages = [ "cmd/ndex" ];
     env.CGO_ENABLED = 0;
     ldflags = [ "-s" "-w" ];
