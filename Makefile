@@ -1,9 +1,10 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help darwin-switch darwin-update nixos-switch nixos-update home-switch home-update
+.PHONY: help darwin-bootstrap darwin-switch darwin-update nixos-switch nixos-update home-switch home-update
 
 help:
 	@printf '%s\n' \
+	  'make darwin-bootstrap - first activation on a fresh Mac' \
 	  'make darwin-switch  - activate the macOS configuration' \
 	  'make darwin-update  - update inputs and activate macOS' \
 	  'make nixos-switch   - activate the NixOS laptop configuration' \
@@ -12,6 +13,11 @@ help:
 	  'make home-update    - update inputs and activate standalone Home Manager'
 
 # macOS (nix-darwin)
+# Fresh Mac: install Nix + Homebrew first, then run this once (there's no
+# darwin-rebuild yet); afterwards use `make darwin-switch`.
+darwin-bootstrap:
+	sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/master#darwin-rebuild -- switch --flake .#Roberts-MBP
+
 darwin-switch:
 	sudo darwin-rebuild switch --flake .#Roberts-MBP
 

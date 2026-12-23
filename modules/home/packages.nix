@@ -65,12 +65,11 @@
       nerd-fonts.meslo-lg
 
       # Nix equivalents of the Homebrew-on-Mac dev CLIs above, so they
-      # still exist on NixOS/Ubuntu. No Nix package for xcodebuildmcp, so
-      # it's Mac-only.
+      # still exist on NixOS/Ubuntu. Agent harnesses (claude-code, codex,
+      # gemini-cli, ...) are installed by hand, not here.
       beamPackages.elixir
       ffmpeg
       flyctl
-      gemini-cli
       mkcert
       openjdk21
       tokei
@@ -78,8 +77,6 @@
       whisper-cpp
       yt-dlp
       dotnet-sdk
-      codex
-      claude-code
       supabase-cli
       src-cli
     ];

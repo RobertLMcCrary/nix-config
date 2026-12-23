@@ -42,8 +42,9 @@
   # the macOS-native path, missing the config home-manager wrote under
   # ~/.config. Point that native path at the same directory so both lookups
   # resolve identically, set or unset.
-  home.file."Library/Application Support/nushell".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/nushell";
+  home.file."Library/Application Support/nushell" = lib.mkIf pkgs.stdenv.isDarwin {
+    source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/nushell";
+  };
 
   programs.nushell = {
     enable = true;
@@ -57,10 +58,10 @@
         "/opt/homebrew/sbin"
         "/run/current-system/sw/bin"
         "/etc/profiles/per-user/${config.home.username}/bin"
-        "/Users/${config.home.username}/.nix-profile/bin"
+        "${config.home.homeDirectory}/.nix-profile/bin"
         "/nix/var/nix/profiles/default/bin"
-        "/Users/${config.home.username}/.local/bin"
-        "/Users/${config.home.username}/.config/emacs/bin" # doom
+        "${config.home.homeDirectory}/.local/bin"
+        "${config.home.homeDirectory}/.config/emacs/bin" # doom
         "/usr/local/bin"
         "/usr/bin"
         "/bin"
